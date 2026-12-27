@@ -8,7 +8,7 @@ The canonical gallery is organized into `desktop/` and `mobile/`.
 
 - **Desktop:** Chromium viewport 1440 × 1000.
 - **Mobile:** emulated phone viewport 390 × 844, device scale factor 2.
-- **Captured:** 2026-12-25. The wallet, card details and four Eco Pulse tabs (03, 06, 11–14) were recaptured on 2026-12-27.
+- **Captured:** 2026-12-25. Desktop views 03, 06, 11–14 and 20 and mobile views 02–21 were refreshed on 2026-12-27.
 
 ## Featured views
 

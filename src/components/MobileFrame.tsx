@@ -97,21 +97,21 @@ export const MobileFrame: React.FC<MobileFrameProps> = ({
       {/* ========================================================
           PERSISTENT TOP-LEVEL DASHBOARD HEADER (Responsive)
           ======================================================== */}
-      <header className="w-full bg-white border-b border-slate-200/80 sticky top-0 z-30 select-none px-4 sm:px-6 lg:px-8 h-20 shrink-0 flex items-center justify-between">
+      <header className="w-full bg-white border-b border-slate-200/80 sticky top-0 z-30 select-none px-3 sm:px-6 lg:px-8 h-20 shrink-0 flex items-center justify-between gap-2">
         
         {/* LEFT: Branding */}
-        <div className="flex items-center gap-2.5">
-          <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-2xl bg-gradient-to-tr from-emerald-500 to-teal-400 flex items-center justify-center text-slate-950 shadow-md shadow-emerald-500/10">
+        <div className="flex min-w-0 items-center gap-1.5 sm:gap-2.5">
+          <div className="w-8 h-8 shrink-0 sm:w-10 sm:h-10 rounded-xl sm:rounded-2xl bg-gradient-to-tr from-emerald-500 to-teal-400 flex items-center justify-center text-slate-950 shadow-md shadow-emerald-500/10">
             <Trees className="w-5 h-5 sm:w-5.5 sm:h-5.5 stroke-[2.5]" />
           </div>
-          <div className="text-left">
-            <h1 className="text-xs sm:text-sm font-black uppercase tracking-wider text-slate-900 leading-none">Сознательный Банк</h1>
+          <div className="text-left max-[390px]:sr-only">
+            <h1 className="text-[10px] sm:text-sm font-black uppercase sm:tracking-wider text-slate-900 leading-tight">Сознательный Банк</h1>
             <span className="text-[8px] sm:text-[9px] font-black text-emerald-600 tracking-widest block uppercase mt-0.5">Эко-система</span>
           </div>
         </div>
 
         {/* CENTER: User Profile with Carbon & Level status */}
-        <div className="hidden md:flex items-center gap-3.5 bg-slate-50 border border-slate-200/40 rounded-2xl p-2 max-w-sm shrink-0">
+        <div className="hidden lg:flex items-center gap-3.5 bg-slate-50 border border-slate-200/40 rounded-2xl p-2 max-w-sm shrink-0">
           <div 
             onClick={onOpenBadges}
             className="w-10 h-10 rounded-xl bg-white border border-slate-200 flex items-center justify-center text-2xl shadow-sm cursor-pointer hover:scale-105 active:scale-95 transition-transform shrink-0"
@@ -153,7 +153,7 @@ export const MobileFrame: React.FC<MobileFrameProps> = ({
         </div>
 
         {/* RIGHT: Financial status cards & Mobile profile button */}
-        <div className="flex items-center gap-2 sm:gap-3">
+        <div className="flex shrink-0 items-center gap-1.5 sm:gap-3">
           
           {/* Card balance */}
           <div 
@@ -162,9 +162,9 @@ export const MobileFrame: React.FC<MobileFrameProps> = ({
                 onOpenCardDetails();
               }
             }}
-            className="bg-slate-50/80 border border-slate-200/50 hover:bg-slate-100/80 transition-colors rounded-2xl px-3 sm:px-4 py-1.5 sm:py-2 flex flex-col text-right cursor-pointer"
+            className="bg-slate-50/80 border border-slate-200/50 hover:bg-slate-100/80 transition-colors rounded-2xl px-2 sm:px-4 py-1.5 sm:py-2 flex flex-col text-right cursor-pointer"
           >
-            <span className="text-[8px] sm:text-[9px] font-black text-slate-400 uppercase tracking-wider leading-none">Баланс Карты</span>
+            <span className="text-[8px] sm:text-[9px] font-black text-slate-400 uppercase tracking-wider leading-none">Баланс<span className="hidden sm:inline"> карты</span></span>
             <span className="text-xs sm:text-sm md:text-base font-black text-slate-800 tracking-tight mt-0.5 sm:mt-1">
               {balance.toLocaleString('ru-RU')} <span className="text-xs font-semibold text-slate-400">₽</span>
             </span>
@@ -173,18 +173,18 @@ export const MobileFrame: React.FC<MobileFrameProps> = ({
           {/* Eco Points */}
           <div 
             onClick={() => setActiveTab('store')}
-            className="bg-emerald-50 border border-emerald-100/60 hover:bg-emerald-100/40 transition-colors rounded-2xl px-3 sm:px-4 py-1.5 sm:py-2 flex flex-col text-right cursor-pointer"
+            className="bg-emerald-50 border border-emerald-100/60 hover:bg-emerald-100/40 transition-colors rounded-2xl px-2 sm:px-4 py-1.5 sm:py-2 flex flex-col text-right cursor-pointer"
           >
             <span className="text-[8px] sm:text-[9px] font-black text-emerald-600 uppercase tracking-wider leading-none">Очки GP</span>
             <span className="text-xs sm:text-sm md:text-base font-black text-emerald-800 tracking-tight mt-0.5 sm:mt-1 flex items-center gap-1 justify-end font-mono">
-              🍃 {greenPoints}
+              <span className="hidden sm:inline">🍃</span> {greenPoints}
             </span>
           </div>
 
           {/* Clickable Mobile Rank Icon (opens achievements) */}
           <button 
             onClick={onOpenBadges}
-            className="md:hidden w-10 h-10 rounded-2xl bg-slate-50 border border-slate-200 flex items-center justify-center text-xl shadow-sm cursor-pointer hover:scale-105 active:scale-95 transition-all"
+            className="lg:hidden w-10 h-10 rounded-2xl bg-slate-50 border border-slate-200 flex items-center justify-center text-xl shadow-sm cursor-pointer hover:scale-105 active:scale-95 transition-all"
             title="Ваши достижения и эко-звание"
           >
             {currentBadge.icon}

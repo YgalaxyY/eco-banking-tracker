@@ -93,7 +93,7 @@ export const Store: React.FC<StoreProps> = ({
     <div className="flex flex-col flex-1 overflow-hidden p-4 relative">
       {/* Toast Notification for purchases */}
       {successMessage && (
-        <div className="absolute top-4 left-4 right-4 bg-white border border-emerald-200 rounded-3xl p-4 shadow-xl z-50 flex items-center gap-3 animate-pulse">
+        <div role="status" className="absolute top-4 left-4 right-4 bg-white border border-emerald-200 rounded-3xl p-4 shadow-xl z-50 flex items-center gap-3">
           <CheckCircle2 className="w-6 h-6 text-emerald-600 shrink-0" />
           <div className="text-xs leading-snug">
             <span className="font-black text-emerald-800 block">Успешный обмен!</span>

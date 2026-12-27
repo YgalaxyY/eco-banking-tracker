@@ -1344,11 +1344,11 @@ export default function App() {
                   className="bg-white border border-slate-200/50 rounded-[24px] p-4 shadow-sm flex flex-col justify-between min-h-[190px] md:min-h-[210px] transition-all hover:shadow-md text-left relative overflow-hidden"
                   id="green-scoring-widget"
                 >
-                  <div className="flex justify-between items-start w-full">
+                  <div className="flex flex-wrap justify-between items-start gap-1 w-full">
                     <div className="space-y-0.5">
-                      <span className="text-[9px] font-black uppercase tracking-wider text-slate-400 block">Зелёный Скоринг</span>
+                      <span className="text-[9px] font-black uppercase tracking-wider text-slate-400 block">Зелёный скоринг</span>
                     </div>
-                    <span className={`text-[7px] font-black uppercase tracking-wider px-1.5 py-0.5 rounded border ${currentCreditTier.color} shrink-0`}>
+                    <span className={`text-[7px] font-black uppercase tracking-wider px-1.5 py-0.5 rounded border ${currentCreditTier.color}`}>
                       {currentCreditTier.badge}
                     </span>
                   </div>
@@ -1367,7 +1367,7 @@ export default function App() {
                       <div className="flex justify-between items-center text-[8px] font-black uppercase tracking-wide">
                         {greenCreditScore < 720 ? (
                           <>
-                            <span className="text-slate-500">Путь к Эко-Лидера</span>
+                            <span className="text-slate-500">До Эко-Лидера</span>
                             <span className="text-emerald-600 font-mono">+{720 - greenCreditScore} б.</span>
                           </>
                         ) : greenCreditScore < 800 ? (

@@ -220,18 +220,13 @@ export const Co2TrendChart: React.FC<Co2TrendChartProps> = ({ transactions, co2L
       </div>
 
       {/* Main Interactive Chart Canvas container */}
-      <div ref={containerRef} className="relative w-full overflow-hidden">
+      <div ref={containerRef} className="relative w-full flex flex-col-reverse gap-3 lg:block">
         
-        {/* Floating Tooltip Card */}
+        {/* On narrow screens the summary sits below the plot. */}
         <div 
-          className="absolute pointer-events-none bg-slate-900 text-white rounded-2xl p-3 shadow-xl border border-slate-800/60 text-left transition-all duration-150 z-10 min-w-[170px]"
+          className="lg:absolute lg:pointer-events-none lg:w-60 lg:top-3 bg-slate-900 text-white rounded-2xl p-3 lg:shadow-xl border border-slate-800/60 text-left transition-[left] duration-150 z-10"
           style={{
-            left: `${Math.min(
-              Math.max(10, (xScale(currentDisplayPoint.index) / width) * 100 - 15), 
-              72
-            )}%`,
-            top: '12px',
-            transform: 'translateY(0)',
+            left: `clamp(0px, ${(xScale(currentDisplayPoint.index) / width) * 100 - 15}%, 100% - 15rem)`,
           }}
         >
           <div className="flex items-center gap-1.5 justify-between">

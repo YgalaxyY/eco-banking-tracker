@@ -892,7 +892,7 @@ export const EcoPulse: React.FC<EcoPulseProps> = ({
       {/* Categories Toggle Bar */}
       <motion.div 
         variants={itemVariants}
-        className="flex bg-white border border-slate-200/50 rounded-2xl p-1 shadow-xs shrink-0 select-none overflow-x-auto scrollbar-none gap-0.5"
+        className="grid grid-cols-2 sm:flex bg-white border border-slate-200/50 rounded-2xl p-1 shadow-xs shrink-0 select-none gap-0.5"
       >
         <button
           onClick={() => setActiveCategory('news')}

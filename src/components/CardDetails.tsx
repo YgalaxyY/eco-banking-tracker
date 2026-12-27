@@ -76,11 +76,11 @@ export const CardDetails: React.FC<CardDetailsProps> = ({
             initial={{ scale: 0.95, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
             exit={{ scale: 0.95, opacity: 0 }}
-            className="bg-white rounded-3xl w-full max-w-md max-h-[90vh] overflow-hidden shadow-2xl"
+            className="bg-white rounded-3xl w-full max-w-md max-h-[90dvh] flex flex-col overflow-y-auto shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Header */}
-            <div className="bg-gradient-to-br from-slate-900 to-slate-800 text-white p-6">
+            <div className="shrink-0 bg-gradient-to-br from-slate-900 to-slate-800 text-white p-6">
               <div className="flex items-center justify-between mb-4">
                 <h2 className="text-lg font-black tracking-tight">Детали карты</h2>
                 <button
@@ -140,7 +140,7 @@ export const CardDetails: React.FC<CardDetailsProps> = ({
             </div>
 
             {/* Content */}
-            <div className="p-6 overflow-y-auto max-h-[calc(90vh-280px)]">
+            <div className="min-h-28 p-6 overflow-y-auto">
               {/* Balance Section */}
               <div className="bg-slate-50 rounded-2xl p-4 mb-4">
                 <div className="flex items-center gap-2 mb-2">
@@ -250,7 +250,7 @@ export const CardDetails: React.FC<CardDetailsProps> = ({
             </div>
 
             {/* Footer Actions */}
-            <div className="p-4 border-t border-slate-100 bg-slate-50">
+            <div className="shrink-0 p-4 border-t border-slate-100 bg-slate-50">
               <button
                 onClick={onClose}
                 className="w-full py-3 bg-slate-900 hover:bg-slate-800 text-white rounded-xl text-xs font-bold uppercase tracking-wider transition-colors"
