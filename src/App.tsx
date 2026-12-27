@@ -28,6 +28,7 @@ import { LoginScreen } from './components/LoginScreen';
 import { CardDetails } from './components/CardDetails';
 import { generatePdfReport } from './utils/pdfGenerator';
 import { apiClient } from './api/client';
+import type { Card } from '../database/db';
 
 import { 
   Leaf, 
@@ -132,6 +133,8 @@ const triggerVibrate = (pattern: number | number[]) => {
   }
 };
 
+const DEMO_BALANCE = 142350;
+
 export default function App() {
   // User Authentication state
   const [isLoggedIn, setIsLoggedIn] = useState<boolean>(() => {
@@ -151,8 +154,7 @@ export default function App() {
   });
   const [isSettingsOpen, setIsSettingsOpen] = useState(false);
   const [isCardDetailsOpen, setIsCardDetailsOpen] = useState(false);
-  const [selectedCard, setSelectedCard] = useState<any>(null);
-  const [cards, setCards] = useState<any[]>([]);
+  const [defaultCard, setDefaultCard] = useState<Card | null>(null);
 
   const [profileName, setProfileName] = useState<string>(() => {
     if (typeof window !== 'undefined') {
@@ -255,7 +257,7 @@ export default function App() {
   };
 
   // Core Bank Account States
-  const [balance, setBalance] = useState<number>(142350); // standard card balance in Rubles
+  const [balance, setBalance] = useState<number>(DEMO_BALANCE);
   const [greenPoints, setGreenPoints] = useState<number>(() => {
     if (typeof window !== 'undefined') {
       const savedPoints = localStorage.getItem('greenPoints');
@@ -427,6 +429,34 @@ export default function App() {
     return false;
   });
 
+  useEffect(() => {
+    // The demo entrance has no API session. Its local card works offline.
+    if (!isLoggedIn || !apiClient.hasToken()) return;
+
+    let cancelled = false;
+
+    const loadCards = async () => {
+      try {
+        const { cards: userCards } = await apiClient.getCards();
+        if (cancelled) return;
+
+        const card = userCards.find(c => c.is_default) ?? userCards[0];
+        setDefaultCard(card ?? null);
+        if (card) setBalance(card.balance);
+      } catch (error) {
+        if (!cancelled) {
+          console.error('Не удалось загрузить карты:', error);
+        }
+      }
+    };
+
+    loadCards();
+
+    return () => {
+      cancelled = true;
+    };
+  }, [isLoggedIn]);
+
   // Recalculate carbon footprint based on all transactions
   useEffect(() => {
     const total = transactions.reduce((acc, tx) => acc + tx.co2, 0);
@@ -545,11 +575,8 @@ export default function App() {
 
   const handleOpenCardDetails = () => {
     setActiveTab('wallet');
-    if (cards.length > 0) {
-      setSelectedCard(cards[0]);
-      setIsCardDetailsOpen(true);
-      triggerVibrate(10);
-    }
+    setIsCardDetailsOpen(true);
+    triggerVibrate(10);
   };
 
   const handleDownloadPdfReport = () => {
@@ -813,26 +840,12 @@ export default function App() {
   if (!isLoggedIn) {
     return (
       <LoginScreen
-        onLogin={async () => {
+        onLogin={() => {
           setIsLoggedIn(true);
           if (typeof window !== 'undefined') {
             localStorage.setItem('isLoggedIn', 'true');
           }
           triggerVibrate([40, 20, 30]);
-          
-          // Загружаем карты пользователя
-          try {
-            const { cards: userCards } = await apiClient.getCards();
-            setCards(userCards);
-            
-            // Обновляем баланс из дефолтной карты
-            if (userCards.length > 0) {
-              const defaultCard = userCards.find((c: any) => c.is_default) || userCards[0];
-              setBalance(defaultCard.balance);
-            }
-          } catch (error) {
-            console.error('Не удалось загрузить карты:', error);
-          }
         }}
         triggerVibrate={triggerVibrate}
       />
@@ -881,13 +894,7 @@ export default function App() {
                 <motion.div 
                   whileHover={{ scale: 1.02, y: -4 }}
                   whileTap={{ scale: 0.98 }}
-                  onClick={() => {
-                    if (cards.length > 0) {
-                      setSelectedCard(cards[0]);
-                      setIsCardDetailsOpen(true);
-                      triggerVibrate(10);
-                    }
-                  }}
+                  onClick={handleOpenCardDetails}
                   transition={{ type: "spring", stiffness: 350, damping: 20 }}
                   className={`bg-gradient-to-br ${
                     cardSkin === 'emerald' 
@@ -938,20 +945,11 @@ export default function App() {
                       <div className="h-[1px] bg-amber-600/40 w-full" />
                       <div className="h-[1px] bg-amber-600/40 w-full" />
                     </div>
-                    <span className="font-mono text-[9px] tracking-widest text-slate-300">{`•••• 5824`}</span>
+                    <span className="font-mono text-[9px] tracking-widest text-slate-300">•••• {defaultCard?.last_four ?? '5824'}</span>
                   </div>
 
                   <div className="flex justify-between items-end mt-1 z-10">
-                    <div 
-                      className="text-left cursor-pointer hover:opacity-80 transition-opacity"
-                      onClick={() => {
-                        if (cards.length > 0) {
-                          setSelectedCard(cards[0]);
-                          setIsCardDetailsOpen(true);
-                          triggerVibrate(10);
-                        }
-                      }}
-                    >
+                    <div className="text-left cursor-pointer hover:opacity-80 transition-opacity">
                       <div className="flex items-center gap-1">
                         <span className="text-[7px] font-black text-slate-400 uppercase tracking-widest">Баланс Карты</span>
                         {ecoRoundUp && (
@@ -993,7 +991,10 @@ export default function App() {
 
                   {/* Direct action trigger at the bottom of card */}
                   <button 
-                    onClick={() => setIsAddTxOpen(true)}
+                    onClick={event => {
+                      event.stopPropagation();
+                      setIsAddTxOpen(true);
+                    }}
                     className="w-full mt-2 py-1.5 bg-white/10 hover:bg-white/20 active:bg-white/30 text-white font-black rounded-xl text-[8px] uppercase tracking-wider shadow-sm transition-all border border-white/10 flex items-center justify-center gap-1 cursor-pointer z-10"
                   >
                     <Plus className="w-2.5 h-2.5" />
@@ -2502,6 +2503,10 @@ export default function App() {
           ecoRoundUp={ecoRoundUp}
           onChangeEcoRoundUp={handleSetEcoRoundUp}
           onLogout={() => {
+            apiClient.clearToken();
+            setDefaultCard(null);
+            setIsCardDetailsOpen(false);
+            setBalance(DEMO_BALANCE);
             setIsLoggedIn(false);
             if (typeof window !== 'undefined') {
               localStorage.setItem('isLoggedIn', 'false');
@@ -2520,7 +2525,7 @@ export default function App() {
         <CardDetails
           isOpen={isCardDetailsOpen}
           onClose={() => setIsCardDetailsOpen(false)}
-          card={selectedCard || {
+          card={defaultCard ? { ...defaultCard, balance } : {
             id: 1,
             last_four: '5824',
             card_number_masked: '**** **** **** 5824',

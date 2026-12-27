@@ -5,7 +5,9 @@
 
 // API клиент для взаимодействия с бэкендом
 
-const API_BASE_URL = 'http://localhost:3000/api';
+import type { Card } from '../../database/db';
+
+const API_BASE_URL = '/api';
 
 class ApiClient {
   private token: string | null = null;
@@ -13,6 +15,10 @@ class ApiClient {
   constructor() {
     // Загружаем токен из localStorage при инициализации
     this.token = localStorage.getItem('auth_token');
+  }
+
+  hasToken() {
+    return Boolean(this.token);
   }
 
   setToken(token: string) {
@@ -151,7 +157,7 @@ class ApiClient {
   // ===== CARDS =====
   
   async getCards() {
-    return this.request<{ cards: any[] }>('/cards');
+    return this.request<{ cards: Card[] }>('/cards');
   }
 
   async getDefaultCard() {

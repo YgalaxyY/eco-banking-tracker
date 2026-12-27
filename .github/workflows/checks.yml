@@ -14,5 +14,6 @@ jobs:
         with:
           version: '11.25.0'
       - run: pnpm install --frozen-lockfile --ignore-scripts
+      - run: pnpm verify:repo
       - run: pnpm lint
       - run: pnpm build

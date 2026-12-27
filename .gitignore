@@ -6,5 +6,8 @@ dist/
 *.log
 database/*.db
 database/*.db-*
+Preview/legacy/
 .aistudio/
 .DS_Store
+Thumbs.db
+Desktop.ini
